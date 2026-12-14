@@ -361,7 +361,8 @@ async function solveShape(shp,D,rot,cx,cy){const w=weights();w.cross*=.4;const K
 /* ---------- map rendering ---------- */
 const cv=$('map'),ctx=cv.getContext('2d');let route=null,alts=[];
 const view={cx:0,cy:0,s:.25};
-const colors={};function readColors(){const cs=getComputedStyle(document.documentElement);for(const k of['bg','road','casing','foot','green','water','ink','muted'])colors[k]=cs.getPropertyValue('--'+k).trim()}
+const colors={};let probe=null;function readColors(){if(!probe){probe=document.createElement('i');probe.style.cssText='position:absolute;width:0;height:0;visibility:hidden';document.body.append(probe)}
+  for(const k of['bg','road','casing','foot','green','water','ink','muted']){probe.style.color='var(--'+k+')';colors[k]=getComputedStyle(probe).color}}
 function render(){const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
   readColors();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=colors.bg;ctx.fillRect(0,0,cv.width,cv.height);if(!G)return;
   const s=view.s*dpr;ctx.setTransform(s,0,0,-s,cv.width/2-view.cx*s,cv.height/2+view.cy*s);const px=1/s;
