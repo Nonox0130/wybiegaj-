@@ -106,6 +106,7 @@ canvas#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
   <div>
     <label for="place">Start / środek trasy</label>
     <select id="place"></select>
+    <button class="sec" id="gps" style="margin-top:8px">Start z mojej lokalizacji</button>
     <p class="note" style="margin-top:6px">Albo kliknij w dowolne miejsce na mapie.</p>
   </div>
   <div id="shapeBox" hidden>
@@ -182,12 +183,12 @@ const tick=()=>new Promise(r=>setTimeout(r));
 
 /* ---------- cities ---------- */
 const CITIES=[
- {id:'krakow',name:'Kraków',lat:50.06,lon:19.94,places:[['Rynek Główny',19.9373,50.0617],['Błonia',19.9100,50.0600],['Kazimierz',19.9450,50.0515],['Wawel i Bulwary',19.9354,50.0530],['Politechnika Krakowska',19.9435,50.0712],['Park Jordana',19.9170,50.0625],['Zabłocie',19.9620,50.0480],['Podgórze',19.9530,50.0430],['Krowodrza',19.9200,50.0760],['Grzegórzki',19.9600,50.0600],['Dębniki',19.9230,50.0450]]},
- {id:'warszawa',name:'Warszawa',lat:52.23,lon:21.01,places:[['Stare Miasto',21.0122,52.2497],['Pałac Kultury',21.0067,52.2318],['Łazienki Królewskie',21.0352,52.2150],['Pole Mokotowskie',20.9930,52.2120],['Bulwary Wiślane',21.0280,52.2420],['Stadion Narodowy',21.0450,52.2395],['Park Skaryszewski',21.0560,52.2430],['Politechnika Warszawska',21.0105,52.2205]]},
- {id:'wroclaw',name:'Wrocław',lat:51.11,lon:17.03,places:[['Rynek',17.0320,51.1100],['Ostrów Tumski',17.0460,51.1145],['Park Szczytnicki',17.0790,51.1130],['Hala Stulecia',17.0770,51.1069],['Park Południowy',17.0170,51.0800],['Wyspa Słodowa',17.0360,51.1150]]},
- {id:'poznan',name:'Poznań',lat:52.41,lon:16.93,places:[['Stary Rynek',16.9340,52.4083],['Jezioro Maltańskie',16.9700,52.4030],['Cytadela',16.9370,52.4230],['Park Sołacki',16.9140,52.4270],['Ostrów Tumski',16.9480,52.4115]]},
- {id:'gdansk',name:'Gdańsk',lat:54.37,lon:18.62,places:[['Długi Targ',18.6540,54.3485],['Wrzeszcz',18.6000,54.3810],['Park Oliwski',18.5600,54.4080],['Stocznia',18.6480,54.3620],['Jaśkowa Dolina',18.5900,54.3740]]},
- {id:'lodz',name:'Łódź',lat:51.76,lon:19.46,places:[['Piotrkowska',19.4570,51.7650],['Manufaktura',19.4480,51.7790],['Park Źródliska',19.4800,51.7600],['Księży Młyn',19.4880,51.7550],['Park Poniatowskiego',19.4370,51.7540]]}];
+ {id:'krakow',bb:[19.86,50.01,20.04,50.10],name:'Kraków',lat:50.06,lon:19.94,places:[['Rynek Główny',19.9373,50.0617],['Błonia',19.9100,50.0600],['Kazimierz',19.9450,50.0515],['Wawel i Bulwary',19.9354,50.0530],['Politechnika Krakowska',19.9435,50.0712],['Park Jordana',19.9170,50.0625],['Zabłocie',19.9620,50.0480],['Podgórze',19.9530,50.0430],['Krowodrza',19.9200,50.0760],['Grzegórzki',19.9600,50.0600],['Dębniki',19.9230,50.0450]]},
+ {id:'warszawa',bb:[20.92,52.19,21.09,52.28],name:'Warszawa',lat:52.23,lon:21.01,places:[['Stare Miasto',21.0122,52.2497],['Pałac Kultury',21.0067,52.2318],['Łazienki Królewskie',21.0352,52.2150],['Pole Mokotowskie',20.9930,52.2120],['Bulwary Wiślane',21.0280,52.2420],['Stadion Narodowy',21.0450,52.2395],['Park Skaryszewski',21.0560,52.2430],['Politechnika Warszawska',21.0105,52.2205]]},
+ {id:'wroclaw',bb:[16.95,51.07,17.10,51.15],name:'Wrocław',lat:51.11,lon:17.03,places:[['Rynek',17.0320,51.1100],['Ostrów Tumski',17.0460,51.1145],['Park Szczytnicki',17.0790,51.1130],['Hala Stulecia',17.0770,51.1069],['Park Południowy',17.0170,51.0800],['Wyspa Słodowa',17.0360,51.1150]]},
+ {id:'poznan',bb:[16.85,52.37,17.00,52.45],name:'Poznań',lat:52.41,lon:16.93,places:[['Stary Rynek',16.9340,52.4083],['Jezioro Maltańskie',16.9700,52.4030],['Cytadela',16.9370,52.4230],['Park Sołacki',16.9140,52.4270],['Ostrów Tumski',16.9480,52.4115]]},
+ {id:'gdansk',bb:[18.55,54.33,18.68,54.41],name:'Gdańsk',lat:54.37,lon:18.62,places:[['Długi Targ',18.6540,54.3485],['Wrzeszcz',18.6000,54.3810],['Park Oliwski',18.5600,54.4080],['Stocznia',18.6480,54.3620],['Jaśkowa Dolina',18.5900,54.3740]]},
+ {id:'lodz',bb:[19.38,51.72,19.53,51.81],name:'Łódź',lat:51.76,lon:19.46,places:[['Piotrkowska',19.4570,51.7650],['Manufaktura',19.4480,51.7790],['Park Źródliska',19.4800,51.7600],['Księży Młyn',19.4880,51.7550],['Park Poniatowskiego',19.4370,51.7540]]}];
 $('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c.name}</option>`).join('');
 let city=CITIES[0],X0=0,Y0=0,Q=1e5,KY=111320,KX=71000;
 const toM=(lon,lat)=>[(lon-X0)*KX,(lat-Y0)*KY], toLL=(x,y)=>[x/KX+X0,y/KY+Y0];
@@ -492,6 +493,13 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(selStep){const st=route.steps[selStep-1],p=route.pts[Math.floor((st.i+st.j)/2)];view.cx=p[0];view.cy=p[1];view.s=Math.max(view.s,.9)}req()});
 $('copyDir').onclick=async()=>{if(!route)return;const t=route.steps.map((x,k)=>`${k+1}. ${TURN[x.turn][1]}: ${x.t} (${mfmt(x.len)}, od ${fmt(x.at/1000,2)} km)`).join('\n')+`\nMeta: ${fmt(route.len/1000,2)} km`;
   try{await navigator.clipboard.writeText(t);toast('Skopiowano wskazówki.')}catch(e){toast('Schowek zablokowany w tym widoku.')}};
+
+/* GPS start */
+$('gps').onclick=()=>{if(!navigator.geolocation)return toast('Ta przeglądarka nie udostępnia lokalizacji.');$('gps').textContent='Szukam cię…';
+  navigator.geolocation.getCurrentPosition(async pos=>{$('gps').textContent='Start z mojej lokalizacji';const lo=pos.coords.longitude,la=pos.coords.latitude;
+    const ci=CITIES.findIndex(c=>lo>c.bb[0]&&lo<c.bb[2]&&la>c.bb[1]&&la<c.bb[3]);if(ci<0)return toast('Jesteś poza obsługiwanymi miastami. Na razie: '+CITIES.map(c=>c.name).join(', ')+'.');
+    if(CITIES[ci]!==city)await loadCity(ci,true);center=toM(lo,la);view.cx=center[0];view.cy=center[1];save();toast('Start ustawiony w twojej lokalizacji ('+city.name+').');go()},
+  ()=>{$('gps').textContent='Start z mojej lokalizacji';toast('Brak dostępu do lokalizacji. Na claude.ai to zablokowane, działa na wersji z GitHub Pages.')},{enableHighAccuracy:true,timeout:10000})};
 
 /* actions */
 async function go(){if(!G)return;const D=+$('distn').value*1000;if(!(D>=1000)){toast('Wpisz dystans w kilometrach.');return}
