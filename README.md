@@ -39,3 +39,13 @@ Skrypty mają zakodowane ścieżki `/tmp/work`, do poprawienia przy przenoszeniu
 
 ## Licencja danych
 © współtwórcy OpenStreetMap, przez Overture Maps (ODbL).
+
+## Prywatność i bezpieczeństwo
+- Aplikacja nie ma serwera ani bazy danych. Nie zbiera kont, haseł, e-maili ani statystyk odwiedzin.
+- Lokalizacja GPS jest używana tylko w przeglądarce, do ustawienia startu, i nigdzie nie jest wysyłana.
+- Zapisane trasy i ustawienia są w `localStorage` przeglądarki użytkownika. Nie trafiają do nikogo innego.
+- Jedyne zapytanie na zewnątrz to pogoda z Open-Meteo, ze współrzędnymi **centrum miasta**, nie użytkownika.
+- Strona ma politykę Content-Security-Policy: może łączyć się tylko z własnymi plikami, Open-Meteo i Google Fonts.
+- Repozytorium nie zawiera żadnych kluczy ani haseł. Nie dodawaj ich tutaj: repozytorium jest publiczne.
+
+Zgłoszenie problemu z bezpieczeństwem: zakładka **Security → Report a vulnerability** w tym repozytorium.
